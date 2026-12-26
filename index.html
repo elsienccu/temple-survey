@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宮廟簡介問卷</title>
+<style>
+  body { font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; max-width: 480px; margin: 20vh auto 0; padding: 0 24px; text-align: center; color: #333; }
+  a.btn { display: inline-block; margin-top: 16px; padding: 12px 28px; background: #8b1e1e; color: #fff; border-radius: 8px; text-decoration: none; }
+  #fallback { display: none; }
+</style>
+</head>
+<body>
+  <p id="msg">正在前往問卷，請稍候……</p>
+  <div id="fallback">
+    <p>無法自動開啟問卷，請點下方按鈕。</p>
+    <a class="btn" id="btn" href="#">開始填答</a>
+  </div>
+<script>
+  // ↓↓↓ 把這裡換成你的網頁應用程式網址（結尾是 /exec）↓↓↓
+  const EXEC_URL = 'https://script.google.com/macros/s/AKfycbzkWnp456ubTfn62ldqCP8SX407h5ubtVjY3pD5qatt2cWrSf707Z76Ni5lhh3P35lpoA/exec';
+
+  const showFallback = (href) => {
+    document.getElementById('msg').style.display = 'none';
+    document.getElementById('btn').href = href;
+    document.getElementById('fallback').style.display = 'block';
+  };
+
+  fetch(EXEC_URL + '?format=json')
+    .then((r) => r.json())
+    .then((d) => {
+      if (!d.url) throw new Error('no url');
+      window.location.replace(d.url);
+      setTimeout(() => showFallback(d.url), 3000);
+    })
+    .catch(() => showFallback(EXEC_URL));
+</script>
+</body>
+</html>
